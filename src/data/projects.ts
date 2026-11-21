@@ -28,10 +28,8 @@ export const projects: Project[] = [
   description:
     'An independent study of whether the spread between crude oil and U.S. energy equities moves through distinct latent volatility states, or whether apparent regime behaviour is simply an artefact of fat tails. I fit a two-state switching-variance hidden Markov model to every tested pair-year — 60 pairs per year across 21 years, 1,260 in total — rather than only to the pairs that survive cointegration screening, and benchmark it against one-state Gaussian, Student-t and i.i.d.-mixture alternatives. The EM routine is implemented in Rcpp and validated against depmixS4; the GARCH comparison is validated against tseries::garch. Trading performance is deliberately confined to an appendix: the question is about the statistical structure of the spread, not about a strategy.',
   tags: ['Hidden Markov Models', 'Regime Switching', 'Volatility Modelling', 'Cointegration', 'Time Series', 'R', 'Rcpp'],
-  metric: { label: 'Pair-years modelled', value: '1,260' },
-  demo: '/papers/main.pdf',
+  metric: { label: 'Status', value: 'Work in progress' },
   slides: '/papers/latent-regimes-presentation.pdf',
-  github: 'https://github.com/Mulu007/pairs-trading',
   category: 'economics',
   findings: [
     {
