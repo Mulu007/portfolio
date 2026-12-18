@@ -64,6 +64,26 @@ export const books: Book[] = [
 ]
 
 export const interests: Interest[] = [
+  {
+    label: 'Table Tennis',
+    icon: '🏓',
+    description: 'The sport I have played the longest, earning six gold medals throughout high school and a national bronze in Eswatini in 2024. What fascinates me is how much of the game happens before the ball reaches you: reading an opponent, anticipating their next move and making decisions under uncertainty.',
+  },
+  {
+    label: 'Chess',
+    icon: '♞',
+    description: 'A relatively recent obsession. I started playing seriously this year and am still learning, often through humbling defeats. I particularly enjoy the middlegame, where memorized openings give way to creativity, positional judgment and thinking several moves ahead.',
+  },
+  {
+    label: 'Golf',
+    icon: '⛳',
+    description: 'Still learning. I\'m probably more likely to hit air than the ball, although my hybrid and driver swings are surprisingly decent. It\'s also one of the few occasions where swinging my hips counts as a useful skill.',
+  },
+  {
+    label: 'Chicken Farming',
+    icon: '🐔',
+    description: 'A farmer at heart. Raising 300 chickens has taught me firsthand about managing uncertainty, balancing input costs, and running a small enterprise. Perhaps the most unpredictable part of the business is dealing with chickens that seem determined to escape.',
+  },
   // {
   //   label: 'Running',
   //   icon: '',

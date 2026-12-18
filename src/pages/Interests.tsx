@@ -1,6 +1,6 @@
 ﻿import { motion } from 'framer-motion'
-import { Trophy, Wrench } from 'lucide-react'
-import { skills, interests, competitions } from '../data/interests'
+import { Wrench } from 'lucide-react'
+import { skills, interests } from '../data/interests'
 import ScrollReveal from '../components/ui/ScrollReveal'
 import PaperCard from '../components/ui/GlassCard'
 
@@ -51,7 +51,7 @@ export default function Interests() {
         <p className="font-mono text-[10px] uppercase tracking-[0.09em] text-gold pt-20 mb-6">Beyond the thesis</p>
         <h1 className="text-[clamp(30px,4vw,44px)] leading-[1.2] tracking-[-0.05em] mb-4">Skills &amp; Interests</h1>
         <p className="text-ink-muted leading-relaxed mb-10">
-          Technical toolkit, reading list, competitions, and the life outside the terminal.
+          Technical toolkit and the life outside the terminal.
         </p>
       </ScrollReveal>
 
@@ -88,28 +88,6 @@ export default function Interests() {
         })}
       </div>
 
-      {/* ── Competitions ────────────────────────────── */}
-      <div className="section-rule">
-        <div className="flex items-center gap-2 shrink-0">
-          <Trophy size={15} className="text-gold" />
-          <span className="section-heading">Competitions</span>
-        </div>
-      </div>
-
-      <div className="space-y-3 mb-14">
-        {competitions.map((c, i) => (
-          <ScrollReveal key={c.name} delay={i * 0.07}>
-            <PaperCard className="p-4 flex items-center gap-4" tilt={false}>
-              <span className="text-xl shrink-0">🏆</span>
-              <div>
-                <p className="font-display font-bold text-base text-ink">{c.name}</p>
-                <p className="font-mono text-xs text-ink-muted">{c.org} · {c.detail}</p>
-              </div>
-            </PaperCard>
-          </ScrollReveal>
-        ))}
-      </div>
-
       {/* ── Personal ────────────────────────────────── */}
       <div className="section-rule">
         <span className="section-heading">Personal</span>
@@ -139,8 +117,7 @@ export default function Interests() {
                     style={{ background: 'linear-gradient(to bottom, transparent 25%, rgba(13,30,56,0.92) 100%)' }}
                   />
                   {/* Label on top of image */}
-                  <div className="absolute bottom-3 left-3 flex items-center gap-2">
-                    <span className="text-lg">{item.icon}</span>
+                  <div className="absolute bottom-3 left-3">
                     <h3 className="font-display font-bold text-sm text-ink">{item.label}</h3>
                   </div>
                   {/* Blueprint corner brackets on the photo */}
@@ -155,7 +132,6 @@ export default function Interests() {
             ) : (
               /* Icon card */
               <PaperCard className="p-5" tilt={false}>
-                <div className="text-2xl mb-2">{item.icon}</div>
                 <h3 className="font-display font-bold text-base text-ink mb-1">{item.label}</h3>
                 <p className="text-ink-muted text-sm leading-relaxed">{item.description}</p>
               </PaperCard>

@@ -15,6 +15,13 @@ export interface WorkExperience {
   details: string[]
   badge?: string
   logo?: string
+  /** An earlier role at the same organisation, rendered as a promotion trail
+   *  beneath the current one rather than as its own card. */
+  priorRole?: {
+    role: string
+    period: string
+    details?: string[]
+  }
 }
 
 export interface Program {
@@ -38,10 +45,11 @@ export const education: Education[] = [
   {
     institution: 'Texas State University',
     degree: 'B.S. Applied Mathematics (Honors), B.A. Economics',
-    period: '2025 – Present',
+    period: '2025 – 2029 (Expected)',
     location: 'San Marcos, TX',
     logo: '/logos/txstate.png',
     details: [
+      'GPA: 4.0/4.0 — President\'s List (3x)',
       'Relevant Coursework: Calculus(I, II, III); Applied Linear Algebra; Probability & Statistics; Intermediate Macroeconomics (Honors); Business Statistics; Physics (I & II); Financial Accounting; Managerial Accounting,',
     ],
   },
@@ -60,6 +68,25 @@ export const education: Education[] = [
 
 export const workExperience: WorkExperience[] = [
   {
+    role: 'Data Specialist',
+    org: 'Texas State University — University Writing Center',
+    period: 'November 2026 – Present',
+    location: 'San Marcos, TX',
+    badge: 'Campus-wide data',
+    logo: '/logos/txstate.png',
+    details: [
+      'Forecasting campus-wide tutoring demand by course, week and time slot using regression and time-series models, so consultant hours are scheduled against expected rather than historical load',
+      'Testing pre- and post-session student outcomes for statistical significance to inform staffing decisions',
+    ],
+    priorRole: {
+      role: 'Writing Consultant',
+      period: '2026',
+      details: [
+        'Ran one-to-one consultations with students across disciplines on argument structure, drafting and revision, before moving into the data role.',
+      ],
+    },
+  },
+  {
     role: 'Data Analyst Intern',
     org: 'National Social Security Fund',
     period: 'March 2025 – June 2025',
@@ -76,17 +103,27 @@ export const workExperience: WorkExperience[] = [
 
 export const relevantExperience: WorkExperience[] = [
   {
-    role: 'Research Assistant',
-    org: 'Texas State University — Department of Economics',
-    period: 'Spring 2026 – Present',
+    role: 'Undergraduate Research Assistant',
+    org: 'Texas State University — Department of Economics & Finance',
+    period: 'January 2026 – Present',
     location: 'San Marcos, TX',
-    badge: 'Publishing in process',
+    badge: 'R · MATLAB · LaTeX',
     logo: '/logos/txstate.png',
     details: [
-      'Supporting faculty research on the economic impact of tea plantations and factories in Kenya',
-      'Manually geolocated tea factories by extracting GPS coordinates from online sources, resolving fragmented location data across the dataset',
-      'Consolidating factory-level data with regional macroeconomic variables under strict cleaning protocols',
-      'Structuring spatial boundaries to support comparisons between factory-adjacent regions and control areas',
+      'Oil shock transmission: matched roughly 300 BEA industries to their PPI series in a modular R pipeline, and am estimating structural VARs and impulse responses that separate spot from speculative oil shocks across 43 U.S. industries',
+      'SNAP and relocation: using SNAP income eligibility cutoffs in a regression discontinuity design to identify the causal effect of benefits on whether households move',
+      'Tea plantations in Kenya: geolocated 100+ tea factories by hand from fragmented online sources, then consolidated factory-level data with regional macroeconomic variables to compare factory-adjacent regions against control areas',
+    ],
+  },
+  {
+    role: 'Vice President, Quant Finance Cohort',
+    org: 'Financial Management Association',
+    period: 'August 2026 – Present',
+    location: 'San Marcos, TX',
+    badge: 'Leadership',
+    logo: '/logos/fma.png',
+    details: [
+      'Lead the quantitative markets track for the club: running technical workshops and markets education for members, and supporting recruitment into the cohort.',
     ],
   },
   {

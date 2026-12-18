@@ -19,6 +19,16 @@ function Logo({ src, name }: { src?: string; name: string }) {
           src={toSrc(src)}
           alt={name}
           className="h-full w-auto max-w-full object-contain"
+          onError={e => {
+            /* Missing logo file: fall back to the organisation's initial. */
+            const box = e.currentTarget.parentElement!
+            box.innerHTML = ''
+            box.style.background = 'rgba(46,97,90,0.08)'
+            box.style.color = '#2e615a'
+            box.style.minWidth = '3.5rem'
+            box.className = box.className + ' font-display font-bold text-xl'
+            box.textContent = name.charAt(0)
+          }}
         />
       </div>
     )
@@ -144,6 +154,36 @@ export default function Experience() {
                       </li>
                     ))}
                   </ul>
+
+                  {/* Promotion trail: the earlier role at the same org */}
+                  {job.priorRole && (
+                    <div className="relative mt-4 pl-4 border-l border-rule">
+                      <span
+                        className="absolute -left-[3.5px] top-[7px] w-[5px] h-[5px] rounded-full"
+                        style={{ background: '#c3c8c2' }}
+                      />
+                      <div className="flex items-baseline gap-2 flex-wrap">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.09em] text-ink-faint">
+                          Previously
+                        </span>
+                        <span className="font-display text-sm text-ink-muted">
+                          {job.priorRole.role}
+                        </span>
+                        <span className="font-mono text-xs text-ink-faint">
+                          · {job.priorRole.period}
+                        </span>
+                      </div>
+                      {job.priorRole.details && (
+                        <ul className="mt-1.5 space-y-1">
+                          {job.priorRole.details.map((d, j) => (
+                            <li key={j} className="text-sm text-ink-faint leading-relaxed">
+                              {d}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             </PaperCard>
